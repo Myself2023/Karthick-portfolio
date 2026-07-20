@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karthick Muthusamy — Talent Acquisition Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1220;
+    --panel:#111A2E;
+    --panel-2:#16213A;
+    --hair:#26314C;
+    --text:#EDEFF4;
+    --muted:#8891A6;
+    --amber:#E8A33D;
+    --teal:#4FD1C5;
+    --rose:#E8734D;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber); color:var(--ink);}
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,18,32,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:700; font-size:18px; letter-spacing:0.02em;}
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 12px var(--amber);}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--muted);}
+  .navlinks a{text-decoration:none; transition:color .2s;}
+  .navlinks a:hover{color:var(--amber);}
+  .nav-cta{
+    font-size:13px; font-family:'IBM Plex Mono'; color:var(--ink);
+    background:var(--amber); padding:9px 16px; text-decoration:none;
+    border-radius:var(--radius); font-weight:600;
+  }
+  .navlinks, .nav-cta{ }
+  .navToggle{display:none; background:none; border:1px solid var(--hair); color:var(--text); width:38px; height:38px; border-radius:var(--radius); font-size:18px;}
+  @media (max-width:760px){
+    .navlinks{display:none;}
+    .navToggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 64px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--hair);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 82% -10%, rgba(232,163,61,0.14), transparent 45%),
+      radial-gradient(circle at -10% 60%, rgba(79,209,197,0.10), transparent 40%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono'; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--teal);}
+  h1.hero-head{
+    font-family:'Space Grotesk'; font-weight:700;
+    font-size:clamp(34px, 5.4vw, 60px);
+    line-height:1.06; letter-spacing:-0.01em;
+    max-width:820px;
+  }
+  h1.hero-head .accent{color:var(--amber);}
+  .hero-sub{
+    max-width:640px; margin-top:22px; color:var(--muted); font-size:16.5px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:18px; margin-top:28px;
+    font-family:'IBM Plex Mono'; font-size:13px; color:var(--muted);
+  }
+  .hero-meta a{text-decoration:none; border-bottom:1px solid var(--hair); padding-bottom:2px;}
+  .hero-meta a:hover{color:var(--amber); border-color:var(--amber);}
+  .hero-buttons{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--amber); color:var(--ink); text-decoration:none;
+    padding:13px 22px; font-weight:600; font-size:14px; border-radius:var(--radius);
+    font-family:'Space Grotesk';
+  }
+  .btn-ghost{
+    border:1px solid var(--hair); color:var(--text); text-decoration:none;
+    padding:13px 22px; font-weight:500; font-size:14px; border-radius:var(--radius);
+    font-family:'Space Grotesk';
+  }
+  .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* stat strip */
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    gap:1px; background:var(--hair);
+    margin-top:64px; border:1px solid var(--hair);
+  }
+  .stat{
+    background:var(--panel); padding:26px 20px;
+  }
+  .stat .num{
+    font-family:'Space Grotesk'; font-weight:700; font-size:clamp(26px,3.2vw,36px);
+    color:var(--amber);
+  }
+  .stat .num.teal{color:var(--teal);}
+  .stat .label{
+    margin-top:8px; font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono';
+    text-transform:uppercase; letter-spacing:0.04em;
+  }
+  @media (max-width:640px){ .stat-strip{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:88px 0;}
+  section#pipeline{border-bottom:1px solid var(--hair);}
+  .sec-head{margin-bottom:48px;}
+  .sec-eyebrow{font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; letter-spacing:0.14em; color:var(--amber); margin-bottom:10px;}
+  .sec-title{font-family:'Space Grotesk'; font-weight:600; font-size:clamp(24px,3vw,34px);}
+  .sec-desc{color:var(--muted); max-width:620px; margin-top:12px; font-size:15px;}
+
+  /* ---------- PIPELINE (signature element) ---------- */
+  .funnel{display:flex; flex-direction:column; gap:0;}
+  .funnel-row{
+    display:grid; grid-template-columns:170px 1fr 210px;
+    align-items:center; gap:20px;
+    padding:20px 0; border-top:1px solid var(--hair);
+  }
+  .funnel-row:last-child{border-bottom:1px solid var(--hair);}
+  .funnel-stage{font-family:'Space Grotesk'; font-weight:600; font-size:15px;}
+  .funnel-stage .n{color:var(--muted); font-family:'IBM Plex Mono'; font-size:11px; display:block; margin-bottom:4px;}
+  .funnel-track{
+    height:10px; background:var(--panel-2); border-radius:6px; overflow:hidden; position:relative;
+  }
+  .funnel-fill{
+    height:100%; width:0%; border-radius:6px;
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+    transition:width 1.2s cubic-bezier(.2,.8,.2,1);
+  }
+  .funnel-note{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--muted); text-align:right;}
+  .funnel-note b{color:var(--text); font-weight:600;}
+  @media (max-width:700px){
+    .funnel-row{grid-template-columns:1fr; gap:8px;}
+    .funnel-note{text-align:left;}
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{position:relative;}
+  .tl-item{
+    display:grid; grid-template-columns:140px 1fr; gap:28px;
+    padding:32px 0; border-top:1px solid var(--hair);
+    position:relative;
+  }
+  .tl-item:last-child{border-bottom:1px solid var(--hair);}
+  .tl-date{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--muted); padding-top:4px;}
+  .tl-role{font-family:'Space Grotesk'; font-weight:600; font-size:19px;}
+  .tl-company{color:var(--amber); font-size:14px; margin-top:2px; font-weight:500;}
+  .tl-loc{color:var(--muted); font-size:12.5px; margin-top:2px; font-family:'IBM Plex Mono';}
+  .tl-bullets{margin-top:14px; padding-left:18px; color:#C7CCDA; font-size:14.5px;}
+  .tl-bullets li{margin-bottom:7px;}
+  @media (max-width:640px){ .tl-item{grid-template-columns:1fr;} }
+
+  /* ---------- COMPETENCIES / SKILLS ---------- */
+  .comp-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .comp-col .comp-head{font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; color:var(--teal); letter-spacing:0.08em; margin-bottom:14px;}
+  .comp-list{list-style:none;}
+  .comp-list li{
+    padding:10px 0; border-top:1px solid var(--hair); font-size:14.5px; color:#C7CCDA;
+    display:flex; gap:10px; align-items:baseline;
+  }
+  .comp-list li::before{content:"—"; color:var(--amber); font-family:'IBM Plex Mono';}
+  @media (max-width:640px){ .comp-grid{grid-template-columns:1fr;} }
+
+  .chip-cloud{display:flex; flex-wrap:wrap; gap:9px; margin-top:20px;}
+  .chip{
+    font-family:'IBM Plex Mono'; font-size:12.5px; padding:7px 12px;
+    border:1px solid var(--hair); border-radius:20px; color:var(--muted);
+  }
+
+  /* ---------- STRENGTHS / EDUCATION ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--hair); border:1px solid var(--hair);}
+  .card{background:var(--panel); padding:32px;}
+  .card h3{font-family:'Space Grotesk'; font-size:18px; margin-bottom:14px; color:var(--amber);}
+  .card p{color:#C7CCDA; font-size:14.5px; margin-bottom:8px;}
+  .card .meta{color:var(--muted); font-size:12.5px; font-family:'IBM Plex Mono'; margin-top:12px;}
+  @media (max-width:640px){ .two-col{grid-template-columns:1fr;} }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    background:var(--panel); border-top:1px solid var(--hair); padding:90px 0 40px;
+  }
+  .cta-block{text-align:center; max-width:640px; margin:0 auto;}
+  .cta-eyebrow{font-family:'IBM Plex Mono'; color:var(--teal); font-size:12px; text-transform:uppercase; letter-spacing:0.12em;}
+  .cta-title{font-family:'Space Grotesk'; font-weight:700; font-size:clamp(26px,4vw,40px); margin-top:14px;}
+  .cta-sub{color:var(--muted); margin-top:16px; font-size:15px;}
+  .cta-buttons{display:flex; gap:14px; justify-content:center; margin-top:32px; flex-wrap:wrap;}
+  .foot-bottom{
+    margin-top:80px; padding-top:24px; border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted);
+  }
+
+  /* reveal animation */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="dot"></span>KARTHICK<span class="mono" style="color:var(--muted); font-weight:400;">.MUTHUSAMY</span></div>
+    <div class="navlinks">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+    <a class="nav-cta" href="mailto:kartimv@gmail.com">Email me</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Talent Acquisition Leader · Bangalore, India</div>
+    <h1 class="hero-head">17+ years turning workforce plans into <span class="accent">300–450 hires</span>, on time, every year.</h1>
+    <p class="hero-sub">I build and run recruitment delivery engines for global enterprises and high-growth consultancies — cutting agency dependency, halving cost, and embedding AI-led screening — across India, APAC, the Americas, and Australia.</p>
+
+    <div class="hero-meta">
+      <a href="tel:+918861496480">+91 88614 96480</a>
+      <a href="mailto:kartimv@gmail.com">kartimv@gmail.com</a>
+      <a href="https://www.linkedin.com/in/karthickmuthu/" target="_blank" rel="noopener">linkedin.com/in/karthickmuthu</a>
+      <span>Bangalore, India</span>
+    </div>
+
+    <div class="hero-buttons">
+      <a class="btn-primary" href="mailto:kartimv@gmail.com?subject=Let's talk hiring">Start a conversation</a>
+      <a class="btn-ghost" href="#experience">See the track record ↓</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num" data-count="450" data-prefix="300–">300–450</div><div class="label">Hires delivered / year</div></div>
+      <div class="stat"><div class="num teal" data-count="26" data-suffix="%" data-from="68">26%</div><div class="label">Agency dependency (from 68%)</div></div>
+      <div class="stat"><div class="num" data-count="50" data-suffix="%">50%</div><div class="label">Recruitment cost reduction</div></div>
+      <div class="stat"><div class="num teal" data-count="80" data-suffix="%">80%</div><div class="label">AI shortlist quality uplift</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">The signature engine</div>
+      <h2 class="sec-title">How a requisition becomes a hire</h2>
+      <p class="sec-desc">Every number on this page comes from the same six-stage delivery engine I've built and re-built at Spaulding Ridge, DBiz, Cognizant, and Wipro. Scroll to watch it run.</p>
+    </div>
+
+    <div class="funnel">
+      <div class="funnel-row reveal">
+        <div class="funnel-stage"><span class="n">01</span>Sourced</div>
+        <div class="funnel-track"><div class="funnel-fill" data-target="100"></div></div>
+        <div class="funnel-note">Floating demand tracked, <b>~130/month avg</b></div>
+      </div>
+      <div class="funnel-row reveal">
+        <div class="funnel-stage"><span class="n">02</span>AI-screened</div>
+        <div class="funnel-track"><div class="funnel-fill" data-target="82"></div></div>
+        <div class="funnel-note">Manual effort cut <b>40–60%</b></div>
+      </div>
+      <div class="funnel-row reveal">
+        <div class="funnel-stage"><span class="n">03</span>Shortlisted</div>
+        <div class="funnel-track"><div class="funnel-fill" data-target="80"></div></div>
+        <div class="funnel-note">Quality uplift <b>+80%</b> via AI scorecards</div>
+      </div>
+      <div class="funnel-row reveal">
+        <div class="funnel-stage"><span class="n">04</span>Interviewed</div>
+        <div class="funnel-track"><div class="funnel-fill" data-target="64"></div></div>
+        <div class="funnel-note">Team productivity <b>+40%</b> post-training</div>
+      </div>
+      <div class="funnel-row reveal">
+        <div class="funnel-stage"><span class="n">05</span>Offered</div>
+        <div class="funnel-track"><div class="funnel-fill" data-target="55"></div></div>
+        <div class="funnel-note">Time-to-fill <b>30% faster</b></div>
+      </div>
+      <div class="funnel-row reveal">
+        <div class="funnel-stage"><span class="n">06</span>Joined</div>
+        <div class="funnel-track"><div class="funnel-fill" data-target="46"></div></div>
+        <div class="funnel-note"><b>83% offer-to-join</b> — 21 Anaplan hires in 4 months</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Track record</div>
+      <h2 class="sec-title">Experience</h2>
+      <p class="sec-desc">Seven roles, four countries, one throughline: build the engine, then run it at scale.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">11/2024 — Present<br>India</div>
+        <div>
+          <div class="tl-role">Manager, Talent Acquisition</div>
+          <div class="tl-company">Spaulding Ridge</div>
+          <div class="tl-loc">Strategic hiring leadership · PAN India</div>
+          <ul class="tl-bullets">
+            <li>Led recruitment for 30 F&O and Data Analytics roles, aligning hiring with growth objectives.</li>
+            <li>Onboarded 21 Anaplan professionals in 4 months at an 83% offer-to-join ratio.</li>
+            <li>Deployed AI-powered resume screening, cutting manual screening time up to 60% and lifting shortlist quality 80%.</li>
+            <li>Designed AI-based scorecards to objectively evaluate skills, experience, and role fit.</li>
+            <li>Strengthened employer brand on LinkedIn to attract top-tier talent.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">08/2022 — 11/2024<br>India</div>
+        <div>
+          <div class="tl-role">Sr. Manager, Talent Acquisition</div>
+          <div class="tl-company">DBiz</div>
+          <ul class="tl-bullets">
+            <li>Led a team of three talent partners and six recruiters to onboard 150+ candidates.</li>
+            <li>Cut agency utilization from 68% to 26% and reduced recruitment cost 50% via vendor negotiation.</li>
+            <li>Built employer branding strategies that boosted candidate applications by 60%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">03/2020 — 08/2022<br>APAC & Americas</div>
+        <div>
+          <div class="tl-role">Lead, Talent Acquisition</div>
+          <div class="tl-company">Cognizant</div>
+          <ul class="tl-bullets">
+            <li>Owned end-to-end hiring planning for DPE across APAC and the Americas.</li>
+            <li>Managed a floating average of 130 open demands, delivering 25 onboardings/month.</li>
+            <li>Trained a team of six recruiters, lifting productivity 40% consistently.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">2016 — 2020<br>Bangalore</div>
+        <div>
+          <div class="tl-role">Senior Executive</div>
+          <div class="tl-company">Wipro</div>
+          <ul class="tl-bullets">
+            <li>Awarded top performer, two consecutive cycles.</li>
+            <li>Built a 100-member billable delivery team from scratch in Australia.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">11/2014 — 10/2016<br>India</div>
+        <div>
+          <div class="tl-role">Assistant Manager, Talent Management</div>
+          <div class="tl-company">ITC Infotech</div>
+          <ul class="tl-bullets">
+            <li>Identified 32 selects in a single walk-in drive.</li>
+            <li>Onboarded 100+ candidates for FY 2015–16.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">03/2013 — 11/2014<br>India</div>
+        <div>
+          <div class="tl-role">Senior HR Executive</div>
+          <div class="tl-company">Atlas Systems</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-date">04/2007 — 05/2010<br>India</div>
+        <div>
+          <div class="tl-role">Senior Executive, Recruitment</div>
+          <div class="tl-company">Emvee Technologies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Toolkit</div>
+      <h2 class="sec-title">Core competencies & technologies hired for</h2>
+    </div>
+
+    <div class="comp-grid reveal">
+      <div class="comp-col">
+        <div class="comp-head">Strategy & Delivery</div>
+        <ul class="comp-list">
+          <li>Talent Acquisition Strategy & Workforce Planning</li>
+          <li>Revenue Enablement through Capacity Staffing</li>
+          <li>Cost Optimization & Vendor Negotiation</li>
+          <li>Employer Branding & Talent Pipelines</li>
+          <li>C-Suite & Stakeholder Management</li>
+        </ul>
+      </div>
+      <div class="comp-col">
+        <div class="comp-head">Build & Operate</div>
+        <ul class="comp-list">
+          <li>Recruitment Delivery & Demand Fulfillment</li>
+          <li>TA Function Build-Out & Org Scaling</li>
+          <li>AI-Led Screening & Scorecard Design</li>
+          <li>ATS Implementation & Recruitment Analytics (MIS)</li>
+          <li>Team Leadership, Mentoring & Capability Building</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:48px;">
+      <div class="comp-head" style="font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; color:var(--teal); letter-spacing:0.08em;">Hired for these stacks</div>
+      <div class="chip-cloud">
+        <span class="chip">Java</span><span class="chip">.NET</span><span class="chip">Data & Analytics</span>
+        <span class="chip">Anaplan</span><span class="chip">Snowflake</span><span class="chip">QA — Manual & Automation</span>
+        <span class="chip">UI/UX</span><span class="chip">OutSystems</span><span class="chip">React.js</span>
+        <span class="chip">Angular.js</span><span class="chip">Salesforce</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Foundations</div>
+      <h2 class="sec-title">Education & strengths</h2>
+    </div>
+
+    <div class="two-col reveal">
+      <div class="card">
+        <h3>Leadership</h3>
+        <p>Built recruiter teams from scratch, lifting hiring success rate by 30%.</p>
+        <p>Designed and ran a recruitment strategy that cut time-to-fill by 30%.</p>
+      </div>
+      <div class="card">
+        <h3>Relationship Building</h3>
+        <p>Deep expertise partnering with hiring managers, business leaders, and the C-suite to shape hiring outcomes.</p>
+      </div>
+      <div class="card">
+        <h3>Executive MBA</h3>
+        <p>Leeds Beckett University</p>
+        <div class="meta">2011 – 2012 · London, UK</div>
+      </div>
+      <div class="card">
+        <h3>B.E.</h3>
+        <p>Anna University</p>
+        <div class="meta">2002 – 2006 · Trichy, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cta-block reveal">
+      <div class="cta-eyebrow">Open to Talent Acquisition leadership roles</div>
+      <h2 class="cta-title">Let's build your hiring engine next.</h2>
+      <p class="cta-sub">Based in Bangalore, India — open to India, APAC, Americas, and Australia mandates.</p>
+      <div class="cta-buttons">
+        <a class="btn-primary" href="mailto:kartimv@gmail.com?subject=Let's talk hiring">kartimv@gmail.com</a>
+        <a class="btn-ghost" href="tel:+918861496480">+91 88614 96480</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/karthickmuthu/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>Karthick Muthusamy — Talent Acquisition Specialist</span>
+      <span>Bangalore, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Funnel fill animation
+  const fills = document.querySelectorAll('.funnel-fill');
+  const fio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const target = e.target.getAttribute('data-target');
+        e.target.style.width = target + '%';
+        fio.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.4});
+  fills.forEach(f=>fio.observe(f));
+
+  // Count-up for simple numeric stats (skip the composite "300–450" one)
+  document.querySelectorAll('.num[data-count]').forEach(el=>{
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const suffix = el.getAttribute('data-suffix') || '';
+    const from = el.getAttribute('data-from');
+    let started = false;
+    const cio = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting && !started){
+          started = true;
+          let cur = 0;
+          const dur = 1100;
+          const start = performance.now();
+          function step(now){
+            const p = Math.min(1, (now-start)/dur);
+            cur = Math.round(target * p);
+            el.textContent = (from ? '' : '') + cur + suffix;
+            if(p<1) requestAnimationFrame(step);
+            else el.textContent = target + suffix;
+          }
+          requestAnimationFrame(step);
+          cio.unobserve(el);
+        }
+      });
+    }, {threshold:0.6});
+    cio.observe(el);
+  });
+</script>
+
+</body>
+</html>
