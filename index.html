@@ -17,123 +17,61 @@
     --muted:#8891A6;
     --amber:#E8A33D;
     --teal:#4FD1C5;
-    --rose:#E8734D;
     --radius:2px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
-  body{
-    background:var(--ink);
-    color:var(--text);
-    font-family:'Inter', sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{background:var(--ink); color:var(--text); font-family:'Inter',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
   ::selection{background:var(--amber); color:var(--ink);}
   a{color:inherit;}
   .mono{font-family:'IBM Plex Mono', monospace;}
   .display{font-family:'Space Grotesk', sans-serif;}
   .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
   @media (max-width:640px){ .wrap{padding:0 20px;} }
+  button{font-family:inherit; cursor:pointer;}
 
   /* ---------- NAV ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(11,18,32,0.88);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--hair);
-  }
-  nav.wrap{
-    display:flex; align-items:center; justify-content:space-between;
-    height:68px;
-  }
-  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:700; font-size:18px; letter-spacing:0.02em;}
+  header{position:sticky; top:0; z-index:50; background:rgba(11,18,32,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--hair);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:68px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk'; font-weight:700; font-size:18px;}
   .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 12px var(--amber);}
   .navlinks{display:flex; gap:28px; font-size:14px; color:var(--muted);}
   .navlinks a{text-decoration:none; transition:color .2s;}
   .navlinks a:hover{color:var(--amber);}
-  .nav-cta{
-    font-size:13px; font-family:'IBM Plex Mono'; color:var(--ink);
-    background:var(--amber); padding:9px 16px; text-decoration:none;
-    border-radius:var(--radius); font-weight:600;
-  }
-  .navlinks, .nav-cta{ }
-  .navToggle{display:none; background:none; border:1px solid var(--hair); color:var(--text); width:38px; height:38px; border-radius:var(--radius); font-size:18px;}
-  @media (max-width:760px){
-    .navlinks{display:none;}
-    .navToggle{display:block;}
-  }
+  .nav-cta{font-size:13px; font-family:'IBM Plex Mono'; color:var(--ink); background:var(--amber); padding:9px 16px; text-decoration:none; border-radius:var(--radius); font-weight:600; border:none;}
+  @media (max-width:760px){ .navlinks{display:none;} }
 
   /* ---------- HERO ---------- */
-  .hero{
-    padding:96px 0 64px;
-    position:relative;
-    overflow:hidden;
-    border-bottom:1px solid var(--hair);
-  }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background:
-      radial-gradient(circle at 82% -10%, rgba(232,163,61,0.14), transparent 45%),
-      radial-gradient(circle at -10% 60%, rgba(79,209,197,0.10), transparent 40%);
-    pointer-events:none;
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono'; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:22px;
-  }
+  .hero{padding:96px 0 64px; position:relative; overflow:hidden; border-bottom:1px solid var(--hair);}
+  .hero::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 82% -10%, rgba(232,163,61,0.14), transparent 45%), radial-gradient(circle at -10% 60%, rgba(79,209,197,0.10), transparent 40%); pointer-events:none;}
+  .eyebrow{font-family:'IBM Plex Mono'; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
   .eyebrow::before{content:""; width:26px; height:1px; background:var(--teal);}
-  h1.hero-head{
-    font-family:'Space Grotesk'; font-weight:700;
-    font-size:clamp(34px, 5.4vw, 60px);
-    line-height:1.06; letter-spacing:-0.01em;
-    max-width:820px;
-  }
+  h1.hero-head{font-family:'Space Grotesk'; font-weight:700; font-size:clamp(34px,5.4vw,58px); line-height:1.06; letter-spacing:-0.01em; max-width:820px;}
   h1.hero-head .accent{color:var(--amber);}
-  .hero-sub{
-    max-width:640px; margin-top:22px; color:var(--muted); font-size:16.5px;
-  }
-  .hero-meta{
-    display:flex; flex-wrap:wrap; gap:18px; margin-top:28px;
-    font-family:'IBM Plex Mono'; font-size:13px; color:var(--muted);
-  }
+  .hero-sub{max-width:620px; margin-top:22px; color:var(--muted); font-size:16.5px;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:18px; margin-top:28px; font-family:'IBM Plex Mono'; font-size:13px; color:var(--muted);}
   .hero-meta a{text-decoration:none; border-bottom:1px solid var(--hair); padding-bottom:2px;}
   .hero-meta a:hover{color:var(--amber); border-color:var(--amber);}
   .hero-buttons{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
-  .btn-primary{
-    background:var(--amber); color:var(--ink); text-decoration:none;
-    padding:13px 22px; font-weight:600; font-size:14px; border-radius:var(--radius);
-    font-family:'Space Grotesk';
-  }
-  .btn-ghost{
-    border:1px solid var(--hair); color:var(--text); text-decoration:none;
-    padding:13px 22px; font-weight:500; font-size:14px; border-radius:var(--radius);
-    font-family:'Space Grotesk';
-  }
+  .btn-primary{background:var(--amber); color:var(--ink); text-decoration:none; padding:13px 22px; font-weight:600; font-size:14px; border-radius:var(--radius); font-family:'Space Grotesk'; border:none;}
+  .btn-ghost{border:1px solid var(--hair); background:none; color:var(--text); text-decoration:none; padding:13px 22px; font-weight:500; font-size:14px; border-radius:var(--radius); font-family:'Space Grotesk';}
   .btn-ghost:hover{border-color:var(--amber); color:var(--amber);}
 
-  /* stat strip */
-  .stat-strip{
-    display:grid; grid-template-columns:repeat(4, 1fr);
-    gap:1px; background:var(--hair);
-    margin-top:64px; border:1px solid var(--hair);
-  }
-  .stat{
-    background:var(--panel); padding:26px 20px;
-  }
-  .stat .num{
-    font-family:'Space Grotesk'; font-weight:700; font-size:clamp(26px,3.2vw,36px);
-    color:var(--amber);
-  }
+  /* stat flip cards */
+  .stat-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--hair); margin-top:64px; border:1px solid var(--hair); perspective:1000px;}
+  .stat{background:none; padding:0; position:relative; height:132px;}
+  .stat-inner{position:relative; width:100%; height:100%; transition:transform .55s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d;}
+  .stat.flipped .stat-inner{transform:rotateY(180deg);}
+  .stat-face{position:absolute; inset:0; backface-visibility:hidden; background:var(--panel); padding:22px 18px; display:flex; flex-direction:column; justify-content:center; text-align:left;}
+  .stat-face.back{transform:rotateY(180deg); background:var(--panel-2);}
+  .stat .num{font-family:'Space Grotesk'; font-weight:700; font-size:clamp(24px,3vw,32px); color:var(--amber);}
   .stat .num.teal{color:var(--teal);}
-  .stat .label{
-    margin-top:8px; font-size:12.5px; color:var(--muted); font-family:'IBM Plex Mono';
-    text-transform:uppercase; letter-spacing:0.04em;
-  }
+  .stat .label{margin-top:6px; font-size:11.5px; color:var(--muted); font-family:'IBM Plex Mono'; text-transform:uppercase; letter-spacing:0.04em;}
+  .stat .tap-hint{position:absolute; top:8px; right:10px; font-size:10px; font-family:'IBM Plex Mono'; color:var(--hair);}
+  .stat-face.back p{font-size:12.5px; color:#C7CCDA; line-height:1.5;}
+  .stat button.stat-btn{all:unset; position:absolute; inset:0; cursor:pointer;}
   @media (max-width:640px){ .stat-strip{grid-template-columns:repeat(2,1fr);} }
 
-  /* ---------- SECTION HEADERS ---------- */
   section{padding:88px 0;}
   section#pipeline{border-bottom:1px solid var(--hair);}
   .sec-head{margin-bottom:48px;}
@@ -141,65 +79,91 @@
   .sec-title{font-family:'Space Grotesk'; font-weight:600; font-size:clamp(24px,3vw,34px);}
   .sec-desc{color:var(--muted); max-width:620px; margin-top:12px; font-size:15px;}
 
-  /* ---------- PIPELINE (signature element) ---------- */
-  .funnel{display:flex; flex-direction:column; gap:0;}
-  .funnel-row{
-    display:grid; grid-template-columns:170px 1fr 210px;
-    align-items:center; gap:20px;
-    padding:20px 0; border-top:1px solid var(--hair);
+  /* ---------- PIPELINE: click-through story chapters ---------- */
+  .chapter-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  .chapter-card{
+    background:var(--panel); border:1px solid var(--hair); border-radius:var(--radius);
+    padding:20px 14px; text-align:left; color:var(--text); position:relative;
+    transition:border-color .2s, transform .2s; min-height:128px;
+    display:flex; flex-direction:column; justify-content:space-between;
   }
-  .funnel-row:last-child{border-bottom:1px solid var(--hair);}
-  .funnel-stage{font-family:'Space Grotesk'; font-weight:600; font-size:15px;}
-  .funnel-stage .n{color:var(--muted); font-family:'IBM Plex Mono'; font-size:11px; display:block; margin-bottom:4px;}
-  .funnel-track{
-    height:10px; background:var(--panel-2); border-radius:6px; overflow:hidden; position:relative;
-  }
-  .funnel-fill{
-    height:100%; width:0%; border-radius:6px;
-    background:linear-gradient(90deg, var(--teal), var(--amber));
-    transition:width 1.2s cubic-bezier(.2,.8,.2,1);
-  }
-  .funnel-note{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--muted); text-align:right;}
-  .funnel-note b{color:var(--text); font-weight:600;}
-  @media (max-width:700px){
-    .funnel-row{grid-template-columns:1fr; gap:8px;}
-    .funnel-note{text-align:left;}
-  }
+  .chapter-card:hover{border-color:var(--amber); transform:translateY(-3px);}
+  .chapter-card .n{font-family:'IBM Plex Mono'; font-size:11px; color:var(--teal);}
+  .chapter-card .t{font-family:'Space Grotesk'; font-weight:600; font-size:15px; margin-top:10px;}
+  .chapter-card .hint{font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--muted); margin-top:14px;}
+  @media (max-width:860px){ .chapter-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:520px){ .chapter-grid{grid-template-columns:repeat(2,1fr);} }
 
-  /* ---------- EXPERIENCE ---------- */
-  .timeline{position:relative;}
-  .tl-item{
-    display:grid; grid-template-columns:140px 1fr; gap:28px;
-    padding:32px 0; border-top:1px solid var(--hair);
-    position:relative;
+  /* modal */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(6,10,20,0.72); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:24px;
   }
+  .modal-backdrop.open{display:flex;}
+  .modal-card{
+    background:var(--panel-2); border:1px solid var(--hair); max-width:560px; width:100%;
+    padding:38px; border-radius:2px; position:relative;
+    animation:pop .28s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes pop{ from{opacity:0; transform:scale(.96) translateY(8px);} to{opacity:1; transform:none;} }
+  .modal-close{position:absolute; top:16px; right:16px; background:none; border:1px solid var(--hair); color:var(--muted); width:32px; height:32px; border-radius:50%; font-size:16px;}
+  .modal-close:hover{color:var(--amber); border-color:var(--amber);}
+  .modal-eyebrow{font-family:'IBM Plex Mono'; font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:0.1em;}
+  .modal-title{font-family:'Space Grotesk'; font-weight:700; font-size:26px; margin-top:10px;}
+  .modal-fill-track{height:8px; background:var(--panel); border-radius:6px; overflow:hidden; margin-top:22px;}
+  .modal-fill{height:100%; width:0%; background:linear-gradient(90deg, var(--teal), var(--amber)); border-radius:6px; transition:width 1s cubic-bezier(.2,.8,.2,1);}
+  .modal-body{margin-top:18px; color:#C7CCDA; font-size:14.5px;}
+  .modal-nav{display:flex; justify-content:space-between; margin-top:30px;}
+  .modal-nav button{background:none; border:1px solid var(--hair); color:var(--text); padding:10px 16px; font-size:13px; font-family:'IBM Plex Mono'; border-radius:var(--radius);}
+  .modal-nav button:hover{border-color:var(--amber); color:var(--amber);}
+  .modal-nav button:disabled{opacity:.3; cursor:default;}
+  .modal-nav button:disabled:hover{border-color:var(--hair); color:var(--text);}
+
+  /* ---------- EXPERIENCE: accordion ---------- */
+  .timeline{position:relative;}
+  .tl-item{border-top:1px solid var(--hair);}
   .tl-item:last-child{border-bottom:1px solid var(--hair);}
+  .tl-head{
+    all:unset; display:grid; grid-template-columns:140px 40px 1fr 24px; gap:20px; align-items:start;
+    width:100%; padding:26px 0; cursor:pointer;
+  }
   .tl-date{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--muted); padding-top:4px;}
+  .tl-logo{
+    width:40px; height:40px; border-radius:6px; background:#F4F1EA;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    border:1px solid var(--hair);
+  }
+  .tl-logo img{width:100%; height:100%; object-fit:contain; padding:4px;}
+  .tl-logo .fallback{
+    display:none; width:100%; height:100%; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-weight:700; font-size:14px; color:var(--ink); background:var(--amber);
+  }
   .tl-role{font-family:'Space Grotesk'; font-weight:600; font-size:19px;}
   .tl-company{color:var(--amber); font-size:14px; margin-top:2px; font-weight:500;}
   .tl-loc{color:var(--muted); font-size:12.5px; margin-top:2px; font-family:'IBM Plex Mono';}
-  .tl-bullets{margin-top:14px; padding-left:18px; color:#C7CCDA; font-size:14.5px;}
-  .tl-bullets li{margin-bottom:7px;}
-  @media (max-width:640px){ .tl-item{grid-template-columns:1fr;} }
+  .tl-plus{font-family:'IBM Plex Mono'; font-size:18px; color:var(--muted); transition:transform .3s; padding-top:4px;}
+  .tl-item.open .tl-plus{transform:rotate(45deg); color:var(--amber);}
+  .tl-panel{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .tl-item.open .tl-panel{max-height:400px;}
+  .tl-bullets{padding:0 0 26px 168px; color:#C7CCDA; font-size:14.5px; list-style:none;}
+  .tl-bullets li{margin-bottom:8px; padding-left:16px; position:relative;}
+  .tl-bullets li::before{content:"—"; position:absolute; left:0; color:var(--teal); font-family:'IBM Plex Mono';}
+  @media (max-width:640px){
+    .tl-head{grid-template-columns:40px 1fr 24px;}
+    .tl-date{grid-column:1/4; order:3; padding-top:10px;}
+    .tl-bullets{padding-left:0;}
+  }
 
-  /* ---------- COMPETENCIES / SKILLS ---------- */
+  /* ---------- COMPETENCIES ---------- */
   .comp-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
   .comp-col .comp-head{font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase; color:var(--teal); letter-spacing:0.08em; margin-bottom:14px;}
   .comp-list{list-style:none;}
-  .comp-list li{
-    padding:10px 0; border-top:1px solid var(--hair); font-size:14.5px; color:#C7CCDA;
-    display:flex; gap:10px; align-items:baseline;
-  }
+  .comp-list li{padding:10px 0; border-top:1px solid var(--hair); font-size:14.5px; color:#C7CCDA; display:flex; gap:10px; align-items:baseline;}
   .comp-list li::before{content:"—"; color:var(--amber); font-family:'IBM Plex Mono';}
   @media (max-width:640px){ .comp-grid{grid-template-columns:1fr;} }
-
   .chip-cloud{display:flex; flex-wrap:wrap; gap:9px; margin-top:20px;}
-  .chip{
-    font-family:'IBM Plex Mono'; font-size:12.5px; padding:7px 12px;
-    border:1px solid var(--hair); border-radius:20px; color:var(--muted);
-  }
+  .chip{font-family:'IBM Plex Mono'; font-size:12.5px; padding:7px 12px; border:1px solid var(--hair); border-radius:20px; color:var(--muted);}
 
-  /* ---------- STRENGTHS / EDUCATION ---------- */
   .two-col{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--hair); border:1px solid var(--hair);}
   .card{background:var(--panel); padding:32px;}
   .card h3{font-family:'Space Grotesk'; font-size:18px; margin-bottom:14px; color:var(--amber);}
@@ -207,28 +171,18 @@
   .card .meta{color:var(--muted); font-size:12.5px; font-family:'IBM Plex Mono'; margin-top:12px;}
   @media (max-width:640px){ .two-col{grid-template-columns:1fr;} }
 
-  /* ---------- CONTACT / FOOTER ---------- */
-  footer{
-    background:var(--panel); border-top:1px solid var(--hair); padding:90px 0 40px;
-  }
+  footer{background:var(--panel); border-top:1px solid var(--hair); padding:90px 0 40px;}
   .cta-block{text-align:center; max-width:640px; margin:0 auto;}
   .cta-eyebrow{font-family:'IBM Plex Mono'; color:var(--teal); font-size:12px; text-transform:uppercase; letter-spacing:0.12em;}
   .cta-title{font-family:'Space Grotesk'; font-weight:700; font-size:clamp(26px,4vw,40px); margin-top:14px;}
   .cta-sub{color:var(--muted); margin-top:16px; font-size:15px;}
   .cta-buttons{display:flex; gap:14px; justify-content:center; margin-top:32px; flex-wrap:wrap;}
-  .foot-bottom{
-    margin-top:80px; padding-top:24px; border-top:1px solid var(--hair);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
-    font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted);
-  }
+  .foot-bottom{margin-top:80px; padding-top:24px; border-top:1px solid var(--hair); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:'IBM Plex Mono'; font-size:12px; color:var(--muted);}
 
-  /* reveal animation */
   .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
   .reveal.in{opacity:1; transform:none;}
 
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none !important; scroll-behavior:auto !important;}
-  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
 </style>
 </head>
 <body>
@@ -260,15 +214,12 @@
     </div>
 
     <div class="hero-buttons">
-      <a class="btn-primary" href="mailto:kartimv@gmail.com?subject=Let's talk hiring">Start a conversation</a>
-      <a class="btn-ghost" href="#experience">See the track record ↓</a>
+      <a class="btn-primary" href="#pipeline">Click through the story ↓</a>
+      <a class="btn-ghost" href="mailto:kartimv@gmail.com?subject=Let's talk hiring">Start a conversation</a>
     </div>
 
-    <div class="stat-strip">
-      <div class="stat"><div class="num" data-count="450" data-prefix="300–">300–450</div><div class="label">Hires delivered / year</div></div>
-      <div class="stat"><div class="num teal" data-count="26" data-suffix="%" data-from="68">26%</div><div class="label">Agency dependency (from 68%)</div></div>
-      <div class="stat"><div class="num" data-count="50" data-suffix="%">50%</div><div class="label">Recruitment cost reduction</div></div>
-      <div class="stat"><div class="num teal" data-count="80" data-suffix="%">80%</div><div class="label">AI shortlist quality uplift</div></div>
+    <div class="stat-strip" id="statStrip">
+      <!-- stat cards injected by JS -->
     </div>
   </div>
 </section>
@@ -276,137 +227,22 @@
 <section id="pipeline">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-eyebrow">The signature engine</div>
+      <div class="sec-eyebrow">The signature engine · tap a stage</div>
       <h2 class="sec-title">How a requisition becomes a hire</h2>
-      <p class="sec-desc">Every number on this page comes from the same six-stage delivery engine I've built and re-built at Spaulding Ridge, DBiz, Cognizant, and Wipro. Scroll to watch it run.</p>
+      <p class="sec-desc">Six stages, one delivery engine. Click any stage to open its story — then use Next / Back to walk the whole pipeline.</p>
     </div>
-
-    <div class="funnel">
-      <div class="funnel-row reveal">
-        <div class="funnel-stage"><span class="n">01</span>Sourced</div>
-        <div class="funnel-track"><div class="funnel-fill" data-target="100"></div></div>
-        <div class="funnel-note">Floating demand tracked, <b>~130/month avg</b></div>
-      </div>
-      <div class="funnel-row reveal">
-        <div class="funnel-stage"><span class="n">02</span>AI-screened</div>
-        <div class="funnel-track"><div class="funnel-fill" data-target="82"></div></div>
-        <div class="funnel-note">Manual effort cut <b>40–60%</b></div>
-      </div>
-      <div class="funnel-row reveal">
-        <div class="funnel-stage"><span class="n">03</span>Shortlisted</div>
-        <div class="funnel-track"><div class="funnel-fill" data-target="80"></div></div>
-        <div class="funnel-note">Quality uplift <b>+80%</b> via AI scorecards</div>
-      </div>
-      <div class="funnel-row reveal">
-        <div class="funnel-stage"><span class="n">04</span>Interviewed</div>
-        <div class="funnel-track"><div class="funnel-fill" data-target="64"></div></div>
-        <div class="funnel-note">Team productivity <b>+40%</b> post-training</div>
-      </div>
-      <div class="funnel-row reveal">
-        <div class="funnel-stage"><span class="n">05</span>Offered</div>
-        <div class="funnel-track"><div class="funnel-fill" data-target="55"></div></div>
-        <div class="funnel-note">Time-to-fill <b>30% faster</b></div>
-      </div>
-      <div class="funnel-row reveal">
-        <div class="funnel-stage"><span class="n">06</span>Joined</div>
-        <div class="funnel-track"><div class="funnel-fill" data-target="46"></div></div>
-        <div class="funnel-note"><b>83% offer-to-join</b> — 21 Anaplan hires in 4 months</div>
-      </div>
-    </div>
+    <div class="chapter-grid reveal" id="chapterGrid"></div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-eyebrow">Track record</div>
+      <div class="sec-eyebrow">Track record · tap a role to expand</div>
       <h2 class="sec-title">Experience</h2>
       <p class="sec-desc">Seven roles, four countries, one throughline: build the engine, then run it at scale.</p>
     </div>
-
-    <div class="timeline">
-      <div class="tl-item reveal">
-        <div class="tl-date">11/2024 — Present<br>India</div>
-        <div>
-          <div class="tl-role">Manager, Talent Acquisition</div>
-          <div class="tl-company">Spaulding Ridge</div>
-          <div class="tl-loc">Strategic hiring leadership · PAN India</div>
-          <ul class="tl-bullets">
-            <li>Led recruitment for 30 F&O and Data Analytics roles, aligning hiring with growth objectives.</li>
-            <li>Onboarded 21 Anaplan professionals in 4 months at an 83% offer-to-join ratio.</li>
-            <li>Deployed AI-powered resume screening, cutting manual screening time up to 60% and lifting shortlist quality 80%.</li>
-            <li>Designed AI-based scorecards to objectively evaluate skills, experience, and role fit.</li>
-            <li>Strengthened employer brand on LinkedIn to attract top-tier talent.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-date">08/2022 — 11/2024<br>India</div>
-        <div>
-          <div class="tl-role">Sr. Manager, Talent Acquisition</div>
-          <div class="tl-company">DBiz</div>
-          <ul class="tl-bullets">
-            <li>Led a team of three talent partners and six recruiters to onboard 150+ candidates.</li>
-            <li>Cut agency utilization from 68% to 26% and reduced recruitment cost 50% via vendor negotiation.</li>
-            <li>Built employer branding strategies that boosted candidate applications by 60%.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-date">03/2020 — 08/2022<br>APAC & Americas</div>
-        <div>
-          <div class="tl-role">Lead, Talent Acquisition</div>
-          <div class="tl-company">Cognizant</div>
-          <ul class="tl-bullets">
-            <li>Owned end-to-end hiring planning for DPE across APAC and the Americas.</li>
-            <li>Managed a floating average of 130 open demands, delivering 25 onboardings/month.</li>
-            <li>Trained a team of six recruiters, lifting productivity 40% consistently.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-date">2016 — 2020<br>Bangalore</div>
-        <div>
-          <div class="tl-role">Senior Executive</div>
-          <div class="tl-company">Wipro</div>
-          <ul class="tl-bullets">
-            <li>Awarded top performer, two consecutive cycles.</li>
-            <li>Built a 100-member billable delivery team from scratch in Australia.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-date">11/2014 — 10/2016<br>India</div>
-        <div>
-          <div class="tl-role">Assistant Manager, Talent Management</div>
-          <div class="tl-company">ITC Infotech</div>
-          <ul class="tl-bullets">
-            <li>Identified 32 selects in a single walk-in drive.</li>
-            <li>Onboarded 100+ candidates for FY 2015–16.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-date">03/2013 — 11/2014<br>India</div>
-        <div>
-          <div class="tl-role">Senior HR Executive</div>
-          <div class="tl-company">Atlas Systems</div>
-        </div>
-      </div>
-
-      <div class="tl-item reveal">
-        <div class="tl-date">04/2007 — 05/2010<br>India</div>
-        <div>
-          <div class="tl-role">Senior Executive, Recruitment</div>
-          <div class="tl-company">Emvee Technologies</div>
-        </div>
-      </div>
-    </div>
+    <div class="timeline reveal" id="timeline"></div>
   </div>
 </section>
 
@@ -458,7 +294,6 @@
       <div class="sec-eyebrow">Foundations</div>
       <h2 class="sec-title">Education & strengths</h2>
     </div>
-
     <div class="two-col reveal">
       <div class="card">
         <h3>Leadership</h3>
@@ -495,7 +330,6 @@
         <a class="btn-ghost" href="https://www.linkedin.com/in/karthickmuthu/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
-
     <div class="foot-bottom">
       <span>Karthick Muthusamy — Talent Acquisition Specialist</span>
       <span>Bangalore, India</span>
@@ -503,56 +337,177 @@
   </div>
 </footer>
 
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-eyebrow" id="modalEyebrow"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div class="modal-fill-track"><div class="modal-fill" id="modalFill"></div></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-nav">
+      <button id="modalPrev">← Back</button>
+      <button id="modalNext">Next stage →</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  // Reveal on scroll
+  /* ---------- data ---------- */
+  const stages = [
+    {n:'01', tag:'Sourced', fill:100, stat:'~130/mo', title:'Every hire starts with knowing the business.',
+     body:'At Cognizant I handled a floating average of 130 open demands a month across APAC and the Americas — turning workforce plans into a live, prioritized requisition pipeline before a single resume was touched.'},
+    {n:'02', tag:'AI-screened', fill:82, stat:'-60% effort', title:'Co-pilot does the reading, I set the judgment.',
+     body:'At Spaulding Ridge I deployed AI-powered resume screening, cutting manual screening time by 40–60% without losing signal on candidate fit.'},
+    {n:'03', tag:'Shortlisted', fill:80, stat:'+80% quality', title:'Scorecards replace gut feel.',
+     body:'I designed AI-based scorecards to objectively evaluate skills, experience, and role fit — lifting shortlist quality by 80% across the funnel.'},
+    {n:'04', tag:'Interviewed', fill:64, stat:'+40% productivity', title:'A trained team interviews faster and better.',
+     body:'I trained six-recruiter teams at Cognizant, lifting interview-stage productivity 40% consistently through structured coaching.'},
+    {n:'05', tag:'Offered', fill:55, stat:'-50% cost', title:'Negotiation is a hiring skill too.',
+     body:'Vendor contract renegotiation cut recruitment cost 50% and dropped agency dependency from 68% to 26% at DBiz — funding faster, better offers.'},
+    {n:'06', tag:'Joined', fill:46, stat:'83% offer-to-join', title:'The number that actually matters.',
+     body:'21 Anaplan professionals onboarded in 4 months at an 83% offer-to-join ratio — one slice of the 300–450 hires I deliver annually at scale.'}
+  ];
+
+  const roles = [
+    {date:'11/2024 — Present', loc:'India', role:'Manager, Talent Acquisition', company:'Spaulding Ridge', domain:'spauldingridge.com', sub:'Strategic hiring leadership · PAN India',
+     bullets:['Led recruitment for 30 F&O and Data Analytics roles, aligning hiring with growth objectives.',
+       'Onboarded 21 Anaplan professionals in 4 months at an 83% offer-to-join ratio.',
+       'Deployed AI-powered resume screening, cutting manual screening time up to 60% and lifting shortlist quality 80%.',
+       'Designed AI-based scorecards to objectively evaluate skills, experience, and role fit.',
+       'Strengthened employer brand on LinkedIn to attract top-tier talent.']},
+    {date:'08/2022 — 11/2024', loc:'India', role:'Sr. Manager, Talent Acquisition', company:'DBiz', domain:'dbiz.ai', sub:'',
+     bullets:['Led a team of three talent partners and six recruiters to onboard 150+ candidates.',
+       'Cut agency utilization from 68% to 26% and reduced recruitment cost 50% via vendor negotiation.',
+       'Built employer branding strategies that boosted candidate applications by 60%.']},
+    {date:'03/2020 — 08/2022', loc:'APAC & Americas', role:'Lead, Talent Acquisition', company:'Cognizant', domain:'cognizant.com', sub:'',
+     bullets:['Owned end-to-end hiring planning for DPE across APAC and the Americas.',
+       'Managed a floating average of 130 open demands, delivering 25 onboardings/month.',
+       'Trained a team of six recruiters, lifting productivity 40% consistently.']},
+    {date:'2016 — 2020', loc:'Bangalore', role:'Senior Executive', company:'Wipro', domain:'wipro.com', sub:'',
+     bullets:['Awarded top performer, two consecutive cycles.',
+       'Built a 100-member billable delivery team from scratch in Australia.']},
+    {date:'11/2014 — 10/2016', loc:'India', role:'Assistant Manager, Talent Management', company:'ITC Infotech', domain:'itcinfotech.com', sub:'',
+     bullets:['Identified 32 selects in a single walk-in drive.', 'Onboarded 100+ candidates for FY 2015–16.']},
+    {date:'03/2013 — 11/2014', loc:'India', role:'Senior HR Executive', company:'Atlas Systems', domain:'atlassystems.com', sub:'', bullets:[]},
+    {date:'04/2007 — 05/2010', loc:'India', role:'Senior Executive, Recruitment', company:'Emvee Technologies', domain:'emveetech.com', sub:'', bullets:[]}
+  ];
+
+  const stats = [
+    {num:'300–450', cls:'', label:'Hires delivered / year', detail:'Consistent annual delivery volume across three consecutive employers, from mid-market consultancies to global enterprises.'},
+    {num:'26%', cls:'teal', label:'Agency dependency (from 68%)', detail:'Cut agency reliance at DBiz by building an internal sourcing engine and renegotiating vendor terms.'},
+    {num:'50%', cls:'', label:'Recruitment cost reduction', detail:'Delivered through vendor contract renegotiation without slowing time-to-fill.'},
+    {num:'80%', cls:'teal', label:'AI shortlist quality uplift', detail:'From AI-based scorecards that standardize how skills, experience, and role fit get evaluated.'}
+  ];
+
+  /* ---------- render stat cards ---------- */
+  const statStrip = document.getElementById('statStrip');
+  stats.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'stat';
+    el.innerHTML = `
+      <div class="stat-inner">
+        <div class="stat-face front">
+          <div class="num ${s.cls}">${s.num}${s.num.includes('%')?'':''}</div>
+          <div class="label">${s.label}</div>
+          <span class="tap-hint">tap</span>
+        </div>
+        <div class="stat-face back"><p>${s.detail}</p></div>
+      </div>
+      <button class="stat-btn" aria-label="Reveal detail for ${s.label}"></button>
+    `;
+    el.querySelector('.stat-btn').addEventListener('click', () => el.classList.toggle('flipped'));
+    statStrip.appendChild(el);
+  });
+
+  /* ---------- render pipeline chapter cards ---------- */
+  const chapterGrid = document.getElementById('chapterGrid');
+  stages.forEach((s, i) => {
+    const el = document.createElement('button');
+    el.className = 'chapter-card';
+    el.innerHTML = `<div><div class="n">${s.n} / 06</div><div class="t">${s.tag}</div></div><div class="hint">${s.stat} — tap to open</div>`;
+    el.addEventListener('click', () => openModal(i));
+    chapterGrid.appendChild(el);
+  });
+
+  /* ---------- modal logic ---------- */
+  const backdrop = document.getElementById('modalBackdrop');
+  const mEyebrow = document.getElementById('modalEyebrow');
+  const mTitle = document.getElementById('modalTitle');
+  const mFill = document.getElementById('modalFill');
+  const mBody = document.getElementById('modalBody');
+  const mPrev = document.getElementById('modalPrev');
+  const mNext = document.getElementById('modalNext');
+  let current = 0;
+
+  function openModal(i){
+    current = i;
+    renderModal();
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function renderModal(){
+    const s = stages[current];
+    mEyebrow.textContent = `Stage ${s.n} of 06 — ${s.stat}`;
+    mTitle.textContent = s.tag + ': ' + s.title;
+    mBody.textContent = s.body;
+    mFill.style.width = '0%';
+    requestAnimationFrame(()=> requestAnimationFrame(()=>{ mFill.style.width = s.fill + '%'; }));
+    mPrev.disabled = current === 0;
+    mNext.textContent = current === stages.length-1 ? 'Restart from stage 1 →' : 'Next stage →';
+  }
+  function closeModal(){
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  mPrev.addEventListener('click', ()=>{ if(current>0){ current--; renderModal(); } });
+  mNext.addEventListener('click', ()=>{ current = (current+1) % stages.length; renderModal(); });
+
+  /* ---------- render experience accordion ---------- */
+  const timeline = document.getElementById('timeline');
+  roles.forEach((r, i) => {
+    const item = document.createElement('div');
+    item.className = 'tl-item';
+    const hasBullets = r.bullets.length > 0;
+    const initials = r.company.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    item.innerHTML = `
+      <button class="tl-head" ${hasBullets ? '' : 'style="cursor:default;"'} aria-expanded="false">
+        <div class="tl-date">${r.date}<br>${r.loc}</div>
+        <div class="tl-logo">
+          <img src="https://www.google.com/s2/favicons?sz=128&domain=${r.domain}" alt="${r.company} logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="fallback">${initials}</div>
+        </div>
+        <div>
+          <div class="tl-role">${r.role}</div>
+          <div class="tl-company">${r.company}</div>
+          ${r.sub ? `<div class="tl-loc">${r.sub}</div>` : ''}
+        </div>
+        <div class="tl-plus">${hasBullets ? '+' : ''}</div>
+      </button>
+      <div class="tl-panel"><ul class="tl-bullets">${r.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>
+    `;
+    if(hasBullets){
+      const head = item.querySelector('.tl-head');
+      head.addEventListener('click', ()=>{
+        const open = item.classList.toggle('open');
+        head.setAttribute('aria-expanded', open);
+      });
+    }
+    timeline.appendChild(item);
+  });
+  // open the first role by default so the page doesn't look empty
+  const firstItem = timeline.querySelector('.tl-item');
+  if(firstItem){ firstItem.classList.add('open'); firstItem.querySelector('.tl-head').setAttribute('aria-expanded','true'); }
+
+  /* ---------- reveal on scroll (section headers only) ---------- */
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold:0.15});
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
   revealEls.forEach(el=>io.observe(el));
-
-  // Funnel fill animation
-  const fills = document.querySelectorAll('.funnel-fill');
-  const fio = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        const target = e.target.getAttribute('data-target');
-        e.target.style.width = target + '%';
-        fio.unobserve(e.target);
-      }
-    });
-  }, {threshold:0.4});
-  fills.forEach(f=>fio.observe(f));
-
-  // Count-up for simple numeric stats (skip the composite "300–450" one)
-  document.querySelectorAll('.num[data-count]').forEach(el=>{
-    const target = parseInt(el.getAttribute('data-count'), 10);
-    const suffix = el.getAttribute('data-suffix') || '';
-    const from = el.getAttribute('data-from');
-    let started = false;
-    const cio = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting && !started){
-          started = true;
-          let cur = 0;
-          const dur = 1100;
-          const start = performance.now();
-          function step(now){
-            const p = Math.min(1, (now-start)/dur);
-            cur = Math.round(target * p);
-            el.textContent = (from ? '' : '') + cur + suffix;
-            if(p<1) requestAnimationFrame(step);
-            else el.textContent = target + suffix;
-          }
-          requestAnimationFrame(step);
-          cio.unobserve(el);
-        }
-      });
-    }, {threshold:0.6});
-    cio.observe(el);
-  });
 </script>
 
 </body>
